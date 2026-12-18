@@ -1,5 +1,9 @@
 # mathcraft
 
+<p align="center">
+  <img src="assets/logo.jpg" alt="mathcraft" width="280">
+</p>
+
 > The go-to reference for mathematical concepts in code — from foundations to the bleeding edge.
 
 **mathcraft** is a TypeScript-on-Deno repository that aims to be the most complete
