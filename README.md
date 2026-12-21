@@ -45,7 +45,7 @@ concept follows.
 | `applications/` | Math in action — crypto, ML, graphics, physics, finance         |
 | `benchmarks/`   | `Deno.bench()` suites for hot algorithms                        |
 | `scripts/`      | Repo tooling (scaffolding, citation check, index builder)       |
-| `apps/`         | Future interactive visualizer (Rust + Tauri, Phase 2)           |
+| `apps/`         | [`showcase/`](apps/showcase/): Tauri app that scans demos and renders them |
 | `docs/`         | Architecture, authoring guide, debugging notes, glossary        |
 
 ### Math domains
@@ -86,9 +86,20 @@ concept-name/
 ```
 
 Every `demo.ts` emits a single JSON document conforming to the
-[visualization contract](docs/visualization-contract.md). Today those print to the
-terminal; the Phase 2 Tauri app will render the same JSON as interactive graphics
-without any demo needing to be rewritten.
+[visualization contract](docs/visualization-contract.md). The CLI prints that JSON
+to the terminal. [`apps/showcase`](apps/showcase/) is a Rust + Tauri v2 desktop
+app that scans `domains/`, `frontiers/`, and `applications/` for every `demo.ts`,
+runs the selected demo with `deno run --allow-read`, and renders the resulting
+JSON as interactive graphics. Demos do not need to be rewritten.
+
+```bash
+cd apps/showcase
+npm install
+npm run tauri dev
+```
+
+`deno` must be on PATH — the app shells out to it when running demos. See
+[`apps/showcase/README.md`](apps/showcase/README.md) for build instructions.
 
 ---
 
